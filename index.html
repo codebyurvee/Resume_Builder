@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Professional Resume Builder - Create Your CV</title>
+    <!-- BEGIN: Tailwind CSS & Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- END: Tailwind CSS & Plugins -->
+    <link rel="stylesheet" href="style.css" data-purpose="custom-typography">
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-hidden h-screen flex flex-col">
+    <!-- BEGIN: Navigation Bar -->
+    <nav class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between z-10 no-print" data-purpose="main-nav">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-bold">R</div>
+            <span class="font-bold text-xl tracking-tight">ResumeBuilder</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- No action hooked here explicitly due to draft saving on update, but left UI for consistency -->
+            <button class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" onclick="saveDraft()">Save Draft</button>
+            <button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md text-sm font-semibold flex items-center gap-2 shadow-sm transition-all" onclick="window.print()">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Download PDF / Print
+            </button>
+        </div>
+    </nav>
+    <!-- END: Navigation Bar -->
+
+    <!-- BEGIN: Main Layout -->
+    <main class="flex-1 flex overflow-hidden">
+        <!-- BEGIN: Editor Panel (Left) -->
+        <aside class="w-1/2 lg:w-[45%] bg-white border-r border-slate-200 overflow-y-auto custom-scrollbar no-print" data-purpose="editor-panel">
+            <div class="p-8 max-w-2xl mx-auto space-y-10">
+                <section class="pb-4 border-b border-slate-100" data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Appearance
+                    </h2>
+                    <div class="flex flex-col gap-3">
+                        <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Accent Color</label>
+                        <div class="flex gap-3">
+                            <button class="color-btn w-8 h-8 rounded-full border-2 border-slate-200 bg-[#d4c5b0] hover:scale-110 transition-transform" data-color="#d4c5b0" title="Soft Beige"></button>
+                            <button class="color-btn w-8 h-8 rounded-full border-2 border-slate-200 bg-blue-600 hover:scale-110 transition-transform" data-color="#2563eb" title="Professional Blue"></button>
+                            <button class="color-btn w-8 h-8 rounded-full border-2 border-slate-200 bg-slate-600 hover:scale-110 transition-transform" data-color="#475569" title="Slate Grey"></button>
+                            <button class="color-btn w-8 h-8 rounded-full border-2 border-slate-200 bg-emerald-800 hover:scale-110 transition-transform" data-color="#065f46" title="Forest Green"></button>
+                            <button class="color-btn w-8 h-8 rounded-full border-2 border-slate-200 bg-indigo-600 hover:scale-110 transition-transform" data-color="#4f46e5" title="Indigo"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Personal Info Section -->
+                <section data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Personal Details
+                    </h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2 mb-4 flex items-center gap-6">
+                            <input type="file" id="avatar-input" class="hidden" accept="image/*">
+                            <div id="upload-photo-btn" class="w-20 h-20 bg-slate-100 rounded-full border-2 border-dashed border-slate-300 flex items-center justify-center cursor-pointer hover:border-indigo-400 transition-colors overflow-hidden">
+                                <span id="editor-avatar-preview" class="text-xs text-slate-400 text-center px-2">Upload Photo</span>
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Professional Job Title</label>
+                                <input id="input-title" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g. Senior Product Designer" type="text"/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">First Name</label>
+                            <input id="input-fname" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" type="text" placeholder="Jonathan"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Last Name</label>
+                            <input id="input-lname" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" type="text" placeholder="Doe"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Email</label>
+                            <input id="input-email" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="j.doe@example.com" type="email"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Phone</label>
+                            <input id="input-phone" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="+1 555 000 0000" type="tel"/>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Address / Location</label>
+                            <input id="input-location" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="New York, NY" type="text"/>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Professional Summary -->
+                <section data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Professional Summary
+                    </h2>
+                    <textarea id="input-summary" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="Write 2-4 sentences about your professional background and key accomplishments..." rows="4"></textarea>
+                </section>
+
+                <!-- Employment History -->
+                <section data-purpose="form-section">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold flex items-center gap-2 text-slate-800">
+                            <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                            Academic Projects
+                        </h2>
+                    </div>
+                    <div id="editor-experience-list" class="space-y-4 mb-4">
+                        <!-- Entries dynamically populated -->
+                    </div>
+                    <button type="button" onclick="addExperience()" class="w-full py-3 border-2 border-dashed border-slate-200 rounded-lg text-indigo-600 font-medium hover:bg-indigo-50 hover:border-indigo-200 transition-all flex items-center justify-center gap-2">
+                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" fill-rule="evenodd"></path></svg>
+                        Add Another Project
+                    </button>
+                </section>
+
+                <!-- Education -->
+                <section data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Education
+                    </h2>
+                    <div id="editor-education-list" class="space-y-4 mb-4">
+                        <!-- Entries dynamically populated -->
+                    </div>
+                    <button type="button" onclick="addEducation()" class="w-full py-3 border-2 border-dashed border-slate-200 rounded-lg text-indigo-600 font-medium hover:bg-indigo-50 hover:border-indigo-200 transition-all flex items-center justify-center gap-2">
+                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" fill-rule="evenodd"></path></svg>
+                        Add Education
+                    </button>
+                </section>
+
+                <!-- Skills -->
+                <section class="pb-6" data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Skills &amp; Expertise
+                    </h2>
+                    <div class="space-y-4">
+                        <div id="editor-skills-tags" class="flex flex-wrap gap-2">
+                            <!-- Tags injected here -->
+                        </div>
+                        <div class="relative">
+                            <input id="input-skill" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500 pr-10" placeholder="e.g. Project Management (Press Enter)" type="text"/>
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <kbd class="text-[10px] font-semibold text-slate-400 border border-slate-200 px-1.5 rounded bg-slate-50">ENTER</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Strengths -->
+                <section data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Key Strengths
+                    </h2>
+                    <div class="space-y-4">
+                        <div id="editor-strengths-tags" class="flex flex-wrap gap-2">
+                            <!-- Tags injected here -->
+                        </div>
+                        <div class="relative">
+                            <input id="input-strength" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500 pr-10" placeholder="e.g. Quick Learner (Press Enter)" type="text"/>
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <kbd class="text-[10px] font-semibold text-slate-400 border border-slate-200 px-1.5 rounded bg-slate-50">ENTER</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Languages -->
+                <section data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Languages
+                    </h2>
+                    <div class="space-y-4">
+                        <div id="editor-languages-tags" class="flex flex-wrap gap-2">
+                            <!-- Tags injected here -->
+                        </div>
+                        <div class="relative">
+                            <input id="input-language" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500 pr-10" placeholder="e.g. Hindi (Native) (Press Enter)" type="text"/>
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <kbd class="text-[10px] font-semibold text-slate-400 border border-slate-200 px-1.5 rounded bg-slate-50">ENTER</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interests -->
+                <section data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Hobbies &amp; Interests
+                    </h2>
+                    <div class="space-y-4">
+                        <div id="editor-interests-tags" class="flex flex-wrap gap-2">
+                            <!-- Tags injected here -->
+                        </div>
+                        <div class="relative">
+                            <input id="input-interest" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500 pr-10" placeholder="e.g. Learning New Technologies (Press Enter)" type="text"/>
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                <kbd class="text-[10px] font-semibold text-slate-400 border border-slate-200 px-1.5 rounded bg-slate-50">ENTER</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Declaration -->
+                <section class="pb-6" data-purpose="form-section">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                        Declaration
+                    </h2>
+                    <textarea id="input-declaration" class="w-full border-slate-200 rounded-md focus:ring-indigo-500 focus:border-indigo-500" placeholder="I hereby declare that all the information provided above is true and correct..." rows="3"></textarea>
+                </section>
+
+                <button id="update-resume-btn" type="button" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold text-center transition-colors shadow-sm text-lg flex items-center justify-center gap-2" onclick="updateResume()">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    Update Resume
+                </button>
+            </div>
+        </aside>
+        <!-- END: Editor Panel -->
+
+        <!-- BEGIN: Live Preview Panel (Right) -->
+        <section class="flex-1 bg-slate-700/10 overflow-y-auto p-12 print-area" data-purpose="preview-panel">
+            <!-- The CV Page Container -->
+            <div class="bg-white shadow-2xl mx-auto w-[210mm] min-h-[297mm] flex flex-col print:shadow-none print:w-full" data-purpose="resume-document" id="resume-canvas">
+                <!-- BEGIN: CV Header -->
+                <header class="bg-[#f5f1ea] p-10 flex justify-between items-center" data-purpose="resume-header">
+                    <div class="flex items-center gap-6">
+                        <!-- Profile Avatar -->
+                        <div class="w-24 h-24 rounded-full bg-slate-200 overflow-hidden border-4 border-white shadow-sm flex items-center justify-center text-slate-400 bg-slate-100">
+                            <img id="preview-avatar" alt="Profile" class="w-full h-full object-cover hidden" src=""/>
+                            <span id="preview-avatar-placeholder" class="text-xs">No Photo</span>
+                        </div>
+                        <div>
+                            <h1 id="preview-name" class="text-4xl font-bold tracking-tight text-slate-900 preview-header-font uppercase">Name Here</h1>
+                            <p id="preview-title" class="text-accent font-medium tracking-wide mt-1 uppercase text-sm">Job Title Here</p>
+                        </div>
+                    </div>
+                    <div class="text-right space-y-1 text-slate-600 text-sm">
+                        <p id="preview-email">email@example.com</p>
+                        <p id="preview-phone">+1 555 000 0000</p>
+                        <p id="preview-location">Location, ST</p>
+                    </div>
+                </header>
+                <!-- END: CV Header -->
+
+                <!-- BEGIN: CV Body -->
+                <div class="flex flex-1 p-10 gap-10">
+                    <!-- Left Column (Wide) -->
+                    <div class="flex-[2] space-y-8" data-purpose="main-content">
+                        <!-- Summary Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-3 pb-1 border-b border-slate-100">Professional Summary</h2>
+                            <p id="preview-summary" class="text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">Summary goes here.</p>
+                        </section>
+
+                        <!-- Experience Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4 pb-1 border-b border-slate-100">Academic Projects</h2>
+                            <div id="preview-experience-list" class="space-y-6">
+                                <!-- Dynamic Experiences -->
+                            </div>
+                        </section>
+
+                        <!-- Education Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4 pb-1 border-b border-slate-100">Education</h2>
+                            <div id="preview-education-list" class="space-y-4">
+                                <!-- Dynamic Educations -->
+                            </div>
+                        </section>
+                    </div>
+                    <!-- End Left Column -->
+
+                    <!-- Divider -->
+                    <div class="w-px bg-slate-200"></div>
+
+                    <!-- Right Column (Narrow) -->
+                    <div class="flex-1 space-y-8" data-purpose="sidebar-content">
+                        <!-- Skills Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4 pb-1 border-b border-slate-100">Technical Skills</h2>
+                            <ul id="preview-skills-list" class="text-xs text-slate-700 space-y-2">
+                                <!-- Dynamic Skills -->
+                            </ul>
+                        </section>
+
+                        <!-- Strengths Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4 pb-1 border-b border-slate-100">Key Strengths</h2>
+                            <ul id="preview-strengths-list" class="text-xs text-slate-700 space-y-2">
+                                <!-- Dynamic Strengths -->
+                            </ul>
+                        </section>
+
+                        <!-- Languages Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4 pb-1 border-b border-slate-100">Languages</h2>
+                            <ul id="preview-languages-list" class="text-xs text-slate-700 space-y-2">
+                                <!-- Dynamic Languages -->
+                            </ul>
+                        </section>
+
+                        <!-- Hobbies Section -->
+                        <section>
+                            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4 pb-1 border-b border-slate-100">Interests</h2>
+                            <ul id="preview-interests-list" class="text-xs text-slate-700 space-y-2">
+                                <!-- Dynamic Interests -->
+                            </ul>
+                        </section>
+                    </div>
+                    <!-- End Right Column -->
+                </div>
+                <!-- END: CV Body -->
+
+                <!-- BEGIN: Declaration Section -->
+                <div class="px-10 pb-8 pt-4">
+                    <section>
+                        <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-3 pb-1 border-b border-slate-100">Declaration</h2>
+                        <p id="preview-declaration" class="text-xs text-slate-700 leading-relaxed">
+                            <!-- Dynamic Declaration -->
+                        </p>
+                        <div class="mt-6 flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-slate-500">Date: <span id="current-date"></span></p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-semibold text-slate-800" id="signature-name">Mohammad Rehan</p>
+                                <p class="text-xs text-slate-500">(Signature)</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- END: Declaration Section -->
+            </div>
+        </section>
+        <!-- END: Live Preview Panel -->
+    </main>
+    <!-- END: Main Layout -->
+
+    <!-- BEGIN: Interactive Logic -->
+    <script src="script.js?v=2.0" data-purpose="form-interactions"></script>
+    <!-- END: Interactive Logic -->
+</body>
+</html>

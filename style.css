@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --accent-color: #4f46e5; /* default tailwind indigo-600 */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+.preview-font {
+    font-family: 'Inter', sans-serif;
+}
+.preview-header-font {
+    font-family: 'Playfair+Display', serif;
+}
+
+/* Utility classes for active theme color */
+.text-accent { color: var(--accent-color); }
+.bg-accent { background-color: var(--accent-color); }
+.border-accent { border-color: var(--accent-color); }
+
+/* Custom scrollbar for editor */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+/* Print Styles */
+@media print {
+    .no-print { display: none !important; }
+    .print-area { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    body { background: white !important; }
+    #resume-canvas { transform: scale(1) !important; padding: 0 !important; shadow: none !important; border: none !important; }
+}
